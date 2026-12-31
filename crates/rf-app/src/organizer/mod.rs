@@ -700,7 +700,7 @@ pub fn redo_run(rec: Record, cx: &mut App) {
         problems += rec.recycled.len() - present.len();
         let others = replay.leave_others(&mut present);
         let result = if present.is_empty() { Ok(true) } else { rf_win::fileops::delete_tracked(&present, false, tracker.clone()) };
-        replay.done.recycled = tracker.results.lock().unwrap().clone();
+        replay.set_recycled(tracker.results.lock().unwrap().clone());
         if !result? {
             return Ok(false);
         }

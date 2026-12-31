@@ -1541,7 +1541,7 @@ impl Laid {
 
 #[cfg(test)]
 mod tests {
-    use super::{Block, Colors, Flow, Link, Markdown, Marks, PDF, Piece, PictureSource, RLE, Rich, column_alignment, cut_rows, md, pieces_x, row_caret, runs, unit_at};
+    use super::{Block, Colors, Flow, Link, Markdown, Marks, PDF, Piece, PictureSource, RLE, Rich, column_alignment, cut_rows, pieces_x, row_caret, runs, unit_at};
     use gpui::{FontWeight, Hsla, TextAlign, TextRun, font};
     use std::ops::Range;
 

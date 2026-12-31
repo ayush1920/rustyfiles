@@ -1274,6 +1274,10 @@ impl OrganizerReplay {
         self.done.recycled = pairs;
     }
 
+    pub(crate) fn set_recycled(&mut self, pairs: Vec<(PathBuf, PathBuf)>) {
+        self.done.recycled = pairs;
+    }
+
     pub(crate) fn leave_others(&self, paths: &mut Vec<PathBuf>) -> Option<String> {
         self.born.leave_others(paths, None)
     }

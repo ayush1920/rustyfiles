@@ -47,6 +47,7 @@ fn focal_length(mm: f64) -> Option<String> {
     (mm.is_finite() && mm > 0.0).then(|| format!("{} mm", format!("{mm:.1}").trim_end_matches(".0")))
 }
 
+#[allow(non_upper_case_globals)]
 fn display(store: &IPropertyStore, key: &PROPERTYKEY) -> Option<String> {
     unsafe {
         let pv = store.GetValue(key).ok()?;
@@ -189,6 +190,7 @@ fn inspire_lens(model: &str, lens: &str, focal: &str) -> Option<String> {
 }
 
 // Some cameras write a placeholder instead of leaving a tag out.
+#[allow(non_upper_case_globals)]
 fn usable_photo_value(key: &PROPERTYKEY, value: &str) -> bool {
     if !matches!(*key, PKEY_Photo_CameraModel | PKEY_Photo_CameraManufacturer | PKEY_Photo_LensModel
         | PKEY_Photo_FocalLength | PKEY_Photo_FNumber | PKEY_Photo_ISOSpeed | PKEY_Photo_ExposureTime | PKEY_Photo_DateTaken) {
